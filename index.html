@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛР6 — Интерактивный лендинг</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <a href="#about">
+                <img src="logo.jpg" height="50" alt="логотип">
+            </a>
+        </div>
+
+        <nav class="nav">
+            <a href="#about">Обо мне</a>
+            <a href="#experience">Опыт работы</a>
+            <a href="#education">Образование</a>
+            <a href="#contacts">Контакты</a>
+            <a href="#feedback" onclick="document.getElementById('feedback').classList.remove('hide-feedback'); return false;">Обратная связь</a>
+        </nav>
+    </header>
+
+    <main class="contentbody">
+        <section id="about" class="about section">
+            <img src="avatar.jpg" class="circular-image" alt="Фото студента">
+
+            <div class="about-text">
+                <h1>Покровский Антон</h1>
+                <h3>Группа ИБМ3-42Б</h3>
+                <p>
+                    Работник ГБУ "Автомобильные дороги"
+                </p>
+            </div>
+        </section>
+
+        <section id="experience" class="experience section">
+            <h2>Опыт работы</h2>
+            <p>
+                Есть базовый опыт создания HTML-страниц: разметка документа, подключение CSS,
+                добавление изображений, ссылок и простых блоков.
+            </p>
+            <ul>
+                <li>Создание структуры сайта</li>
+                <li>Оформление страницы через CSS</li>
+                <li>Подключение JavaScript-файла</li>
+            </ul>
+        </section>
+
+        <section id="education" class="education section">
+            <h2>Образование</h2>
+            <p>
+                Студент группы ИБМ3-42Б МГТУ им. Н.Э. Баумана. В рамках учебного курса изучаются основы веб-разработки,
+                HTML, CSS и создание одностраничных сайтов.
+            </p>
+        </section>
+
+        <section id="contacts" class="contacts section">
+            <h2>Контакты</h2>
+            <p><b>Телефон:</b> <a href="tel:+79856342455">+7 (985) 634-24-55</a></p>
+            <p><b>Время связи:</b> Пн–Сб, 8:00–16:00</p>
+            <p><b>E-mail:</b> <a href="mailto:antonpokrovskiy55@gmail.com">antonpokrovskiy55@gmail.com</a></p>
+            <p><b>Место работы:</b> МГТУ им Н.Э.Баумана</p>
+
+            <button class="primary-button" type="button" onclick="document.getElementById('feedback').classList.remove('hide-feedback')">
+                Открыть форму обратной связи
+            </button>
+
+            <div class="bmstu-gerb-block">
+
+                <img id="gerb" src="colorGerb.png" style="width:100px" alt="герб МГТУ им. Н.Э. Баумана">
+
+                <button onclick="document.getElementById('gerb').src='grayscaleGerb.png'">Нуарный герб</button>  <button onclick="document.getElementById('gerb').src='colorGerb.png'">Цветной герб</button>
+            </div>
+
+            <iframe
+                title="Яндекс Карта"
+                src="https://yandex.ru/map-widget/v1/?ll=37.684670%2C55.765205&z=15&pt=37.684670,55.765205,pm2rdm">
+            </iframe>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Покровский Антон, ИБМ3-42Б</p>
+    </footer>
+
+    <div id="feedback" class="hide-feedback">
+        <div class="feedback-window">
+            <button class="close-button" type="button" onclick="document.getElementById('feedback').classList.add('hide-feedback')">×</button>
+
+            <h2>Обратная связь</h2>
+
+            <form id="feedbackForm" method="post" action="#feedback" onsubmit="return sendForm()">
+                <input type="text" name="info1" placeholder="Ваше имя" required>
+                <input type="tel" name="info2" placeholder="Телефон" required>
+                <input type="email" name="info3" placeholder="E-mail" required>
+                <input type="text" name="info4" placeholder="Тема обращения" required>
+                <input type="text" name="info5" placeholder="Удобное время связи" required>
+                <input type="text" name="info6" placeholder="Сообщение" required>
+
+                <input class="primary-button" type="submit" value="Отправить">
+                <input class="secondary-button" type="button" value="Закрыть" onclick="document.getElementById('feedback').classList.add('hide-feedback')">
+            </form>
+        </div>
+    </div>
+
+    <div id="preloader">
+        <img src="preloader.gif" alt="загрузка страницы">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
